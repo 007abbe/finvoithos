@@ -219,7 +219,7 @@ function initChart() {
     timeScale: { timeVisible: true, secondsVisible: false, borderColor: '#27324d', rightOffset: 8 },
     rightPriceScale: { borderColor: '#27324d' }, crosshair: { mode: 0 }
   });
-  series = chart.addCandlestickSeries({ upColor: '#2fbf8f', downColor: '#ef5b5b', borderVisible: false, wickUpColor: '#2fbf8f', wickDownColor: '#ef5b5b' });
+  series = chart.addCandlestickSeries({ upColor: '#f2f4f8', downColor: '#000000', borderVisible: true, borderUpColor: '#f2f4f8', borderDownColor: '#8b97b3', wickUpColor: '#f2f4f8', wickDownColor: '#8b97b3' });
 }
 const bucket = m => tsOf(Math.floor(m / S.tf) * S.tf);
 function drawCandles(fit) {
@@ -298,7 +298,8 @@ function renderTicket() {
   const opts = S.ev.trades.map(t => `<option value="${t.id}">${t.id} · ${t.side > 0 ? 'buy' : 'sell'} · ${esc(t.scen.slice(0, 34))}</option>`).join('');
   $('#ticket').innerHTML = `<div class="row"><button class="sidebtn long" data-side="1">Buy (long)</button><button class="sidebtn short" data-side="-1">Sell (short)</button></div>
     <div class="row"><label for="fill">From plan</label><select id="fill"><option value="">Copy stop and target from…</option>${opts}</select></div>
-    <div class="row"><label for="tStop">Stop</label><input id="tStop" type="number" step="any" inputmode="decimal"><label for="tTarget" style="width:auto">Target</label><input id="tTarget" type="number" step="any" inputmode="decimal"></div>
+    <div class="row"><label for="tStop">Stop</label><input id="tStop" type="number" step="any" inputmode="decimal"></div>
+    <div class="row"><label for="tTarget">Target</label><input id="tTarget" type="number" step="any" inputmode="decimal"></div>
     <div class="row"><label for="tQty">MNQ</label><input id="tQty" type="number" min="1" max="20" step="1" value="1" style="width:70px"><small>contracts, $2 per NQ point each</small></div>
     <div class="calc" id="calc"></div>
     <button class="primary" id="place" style="width:100%">Place practice trade at current price</button>
