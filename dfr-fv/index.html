@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>DFR-FV</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect width=%2716%27 height=%2716%27 rx=%273%27 fill=%27%235aa2ff%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main id="login" class="login">
+  <form id="loginForm" class="loginbox" autocomplete="off">
+    <h1>DFR<span>-FV</span></h1>
+    <p class="sub">Enter the passphrase you were given. The data on this site is encrypted and only opens with it.</p>
+    <label for="pass">Passphrase</label>
+    <input id="pass" type="password" autocomplete="current-password" required>
+    <label class="check"><input id="remember" type="checkbox"> Remember on this device</label>
+    <button type="submit" id="loginBtn">Open</button>
+    <p id="loginMsg" class="msg" role="alert"></p>
+  </form>
+</main>
+
+<div id="app" hidden>
+  <header class="top">
+    <div class="brand">DFR<span>-FV</span></div>
+    <nav class="tabs" role="tablist">
+      <button class="tab on" data-tab="chart" role="tab">Chart</button>
+      <button class="tab" data-tab="dash" role="tab">Dashboard</button>
+    </nav>
+    <div class="ctl">
+      <label for="day">Day</label>
+      <select id="day"></select>
+      <label for="plan">Plan</label>
+      <select id="plan"></select>
+      <div class="seg" id="unit" role="group" aria-label="Price units">
+        <button data-unit="nq" class="on">NQ ≈</button><button data-unit="qqq">QQQ</button>
+      </div>
+      <button id="logout" class="ghost">Lock</button>
+    </div>
+  </header>
+
+  <section class="replay" aria-label="Replay controls">
+    <div class="clock"><span id="clock">09:30</span> <small>New York time</small></div>
+    <button data-step="-999" class="ghost" title="Back to the open">⏮ Open</button>
+    <button data-step="1">+1 min</button>
+    <button data-step="5">+5 min</button>
+    <button data-step="15">+15 min</button>
+    <button id="play" class="primary">▶ Play</button>
+    <label for="speed">Speed</label>
+    <select id="speed"><option value="600">Slow</option><option value="200" selected>Normal</option><option value="60">Fast</option></select>
+    <span class="hint" id="replayHint">Practice replay of a past day. Nothing here places a real order.</span>
+  </section>
+
+  <section id="tab-chart" class="view">
+    <div class="chartwrap">
+      <div class="chartbar">
+        <div class="seg" id="tf" role="group" aria-label="Candle size"><button data-tf="1">1m</button><button data-tf="5" class="on">5m</button><button data-tf="15">15m</button></div>
+        <label class="check"><input type="checkbox" id="showPlan"> Show plan entry lines</label>
+        <label class="check"><input type="checkbox" id="showMarks" checked> Show scenario markers</label>
+      </div>
+      <div class="chartbox">
+        <div id="chart"></div>
+        <div id="brief" class="brief" aria-live="polite"></div>
+      </div>
+    </div>
+    <aside class="side">
+      <div class="card">
+        <h2>Practice trade</h2>
+        <div id="ticket"></div>
+      </div>
+      <div class="card">
+        <h2>Scenarios right now</h2>
+        <div id="scenMini"></div>
+      </div>
+    </aside>
+    <div class="card full">
+      <h2>What the lines on the chart mean</h2>
+      <div id="levelNotes"></div>
+    </div>
+    <div class="card full">
+      <h2>Your practice trades today</h2>
+      <div id="journal"></div>
+    </div>
+  </section>
+
+  <section id="tab-dash" class="view" hidden>
+    <div id="dash"></div>
+  </section>
+
+  <footer class="foot">
+    DFR-FV is a practice and reading tool. It is not advice and it never places orders. Candles are QQQ 1-minute bars; NQ ≈ prices are QQQ × the day's NQ/QQQ ratio, so they can be a few points off the real NQ chart.
+    Charts by <a href="https://www.tradingview.com/" rel="noopener">TradingView</a> Lightweight Charts.
+  </footer>
+</div>
+
+<script src="vendor/lightweight-charts.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
