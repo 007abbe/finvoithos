@@ -134,3 +134,27 @@ abbr.g{text-decoration:underline dotted var(--dim);text-underline-offset:3px;cur
 @media (max-width:640px){.gl{grid-template-columns:1fr}}
 .pos{color:var(--up)} .neg{color:var(--down)}
 .foot{padding:14px 16px 30px;color:var(--dim);font-size:12.5px;border-top:1px solid var(--edge);max-width:1000px}
+
+/* modes, guide, setups, risk boxes */
+body.beginner .adv{display:none!important}
+.modebox{display:flex;flex-direction:column;align-items:flex-end;gap:5px;margin-left:auto}
+button.small{font-size:12.5px;padding:3px 10px}
+.setup{display:flex;flex-direction:column;gap:8px;align-items:stretch;background:var(--bg);border:1px solid var(--edge);border-left:3px solid var(--accent);border-radius:6px;padding:8px 10px;margin-bottom:10px;font-size:13.5px}
+.setup button{flex:none}
+.rr{position:absolute;left:0;top:0;overflow:hidden;pointer-events:none;z-index:2}
+.rr div{position:absolute;font-size:11px;padding:2px 6px;color:var(--text);white-space:nowrap;overflow:hidden}
+.rr .rew{background:rgba(47,191,143,.16);border:1px dashed rgba(47,191,143,.7)}
+.rr .risk{background:rgba(239,91,91,.16);border:1px dashed rgba(239,91,91,.7)}
+.rr.mine .rew{background:rgba(47,191,143,.26);border-style:solid}
+.rr.mine .risk{background:rgba(239,91,91,.26);border-style:solid}
+.guidewrap{position:fixed;inset:0;background:rgba(5,8,16,.72);display:grid;place-items:center;padding:16px;z-index:50}
+.guidebox{width:min(520px,100%);background:var(--panel);border:1px solid var(--edge);border-radius:10px;padding:22px}
+.guidebox h3{font-size:21px;margin:2px 0 10px}
+.guidebox p{margin:0 0 10px;font-size:15.5px}
+.gstep{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.gnav{display:flex;gap:8px;margin-top:14px}
+.candles{display:flex;gap:26px;justify-content:center;margin:4px 0 14px}
+.candles span{position:relative;width:18px;height:54px;border:1px solid #8b97b3;margin:14px 0}
+.candles span::before{content:"";position:absolute;left:8px;top:-14px;bottom:-14px;width:1px;background:#8b97b3;z-index:-1}
+.candles .cu{background:#f2f4f8}.candles .cd{background:#000}
+.setup .bad,.bad{color:var(--down)}

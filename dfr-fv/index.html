@@ -51,18 +51,23 @@
     <label for="speed">Speed</label>
     <select id="speed"><option value="600">Slow</option><option value="200" selected>Normal</option><option value="60">Fast</option></select>
     <span class="hint" id="replayHint">Practice replay of a past day. Nothing here places a real order.</span>
+    <div class="modebox">
+      <button id="guide" class="ghost small">How it works</button>
+      <div class="seg" id="mode" role="group" aria-label="Display mode"><button data-mode="beginner">Beginner</button><button data-mode="normal">Normal</button></div>
+    </div>
   </section>
 
   <section id="tab-chart" class="view">
     <div class="chartwrap">
       <div class="chartbar">
         <div class="seg" id="tf" role="group" aria-label="Candle size"><button data-tf="1">1m</button><button data-tf="5" class="on">5m</button><button data-tf="15">15m</button></div>
-        <label class="check"><input type="checkbox" id="showPlan"> Show plan entry lines</label>
+        <label class="check adv"><input type="checkbox" id="showPlan"> Show plan entry lines</label>
         <label class="check"><input type="checkbox" id="showMarks" checked> Show scenario markers</label>
       </div>
       <div class="chartbox">
         <div id="chart"></div>
         <div id="brief" class="brief" aria-live="polite"></div>
+        <div id="rr" class="rr" hidden><div id="rrRew" class="rew"></div><div id="rrRisk" class="risk"></div></div>
       </div>
     </div>
     <aside class="side">
@@ -94,6 +99,8 @@
     Charts by <a href="https://www.tradingview.com/" rel="noopener">TradingView</a> Lightweight Charts.
   </footer>
 </div>
+
+<div id="guideWrap" class="guidewrap" hidden><div id="guideBox" class="guidebox" role="dialog" aria-modal="true" aria-label="How DFR-FV works"></div></div>
 
 <script src="vendor/lightweight-charts.js"></script>
 <script src="app.js"></script>
